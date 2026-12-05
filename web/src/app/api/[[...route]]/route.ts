@@ -12,8 +12,8 @@ let cachedApp: ExpressHandler | null = null;
 async function getExpressApp(): Promise<ExpressHandler> {
   if (cachedApp) return cachedApp;
   const candidates = [
-    path.resolve(process.cwd(), '../api/dist/app.js'),
-    path.resolve(process.cwd(), 'api/dist/app.js'),
+    path.resolve(process.cwd(), '../api/_dist/app.js'),
+    path.resolve(process.cwd(), 'api/_dist/app.js'),
   ];
   for (const cand of candidates) {
     try {

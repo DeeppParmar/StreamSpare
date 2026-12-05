@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
-    "migrate": "node dist/db/migrate.js",
-    "seed": "node dist/db/seed.js",
-    "test": "npm run build && node --test dist/tests/streamsphere.test.js",
+    "start": "node _dist/server.js",
+    "migrate": "node _dist/db/migrate.js",
+    "seed": "node _dist/db/seed.js",
+    "test": "npm run build && node --test _dist/tests/streamsphere.test.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

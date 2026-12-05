@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, '..'),
   outputFileTracingIncludes: {
     '/api/\\[\\[\\.\\.\\.route\\]\\]': [
-      '../api/dist/**/*',
+      '../api/_dist/**/*',
       '../api/node_modules/**/*',
       '../db/migrations/**/*',
       '../docs/openapi.yaml',
