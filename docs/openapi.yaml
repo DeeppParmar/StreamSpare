@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: StreamSphere OTT API
+  version: 1.0.0
+  description: Video content, playback entitlements, playlists, media ops, and subscription platform (Project 14)
+servers:
+  - url: /api/v1
+paths:
+  /auth/login:
+    post:
+      summary: Sign in with email and password
+  /auth/register:
+    post:
+      summary: Register a new viewer account
+  /auth/refresh:
+    post:
+      summary: Rotate refresh cookie and issue new access JWT
+  /me:
+    get:
+      summary: Get current user, active subscription, entitlements, and devices
+  /catalog:
+    get:
+      summary: Browse or search catalog items
+    post:
+      summary: Create catalog content item (content_editor, administrator)
+  /catalog/{id}:
+    get:
+      summary: Get content detail, renditions, and watch progress
+    patch:
+      summary: Update or publish catalog content item
+  /media/upload:
+    post:
+      summary: Validate and register media asset and generate adaptive renditions
+  /recommendations:
+    get:
+      summary: Personalized content recommendations from FastAPI recommender
+  /playback/authorize:
+    post:
+      summary: Verify subscription entitlement, device limit, and issue short-lived signed stream URL
+  /stream/manifest:
+    get:
+      summary: Verify signed playback URL against live subscription & session state (anti-replay)
+  /progress:
+    get:
+      summary: Get viewer watch history
+    post:
+      summary: Sync watch progress position
+  /playlists:
+    get:
+      summary: List viewer playlists
+    post:
+      summary: Create a playlist
+  /plans:
+    get:
+      summary: List subscription plans
+  /subscriptions/subscribe:
+    post:
+      summary: Subscribe or switch plan (idempotent)
+  /webhooks/payment:
+    post:
+      summary: Idempotent payment sandbox webhook
+  /ops/jobs:
+    get:
+      summary: List transcoding & processing jobs
+    post:
+      summary: Enqueue idempotent transcoding job
+  /ops/jobs/{id}/retry:
+    post:
+      summary: Retry failed transcoding job
+  /ops/analytics:
+    get:
+      summary: Streaming & job analytics
+  /support/subscribers:
+    get:
+      summary: Search subscribers & plan status
+  /support/subscriptions/{id}/status:
+    post:
+      summary: Renew, expire, or cancel subscriber plan
+  /admin/users:
+    get:
+      summary: List all users
+    post:
+      summary: Create user with assigned role
+  /admin/audit:
+    get:
+      summary: View append-only audit log

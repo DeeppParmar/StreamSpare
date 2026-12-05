@@ -1,0 +1,9 @@
+node_modules
+dist
+.next
+.env
+.local-pglite
+__pycache__
+.pytest_cache
+*.webm
+evidence/video-tmp

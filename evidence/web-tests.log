@@ -1,0 +1,31 @@
+
+> streamsphere-web@1.0.0 test
+> node --experimental-strip-types --test src/lib/api.test.ts
+
+TAP version 13
+# (node:23280) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Abhi/Downloads/New%20folder/streamsphere/web/src/lib/api.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\Abhi\\Downloads\\New folder\\streamsphere\\web\\package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: StreamSphere web auth token store
+    # Subtest: stores JWT access token in memory only
+    ok 1 - stores JWT access token in memory only
+      ---
+      duration_ms: 0.4541
+      type: 'test'
+      ...
+    1..1
+ok 1 - StreamSphere web auth token store
+  ---
+  duration_ms: 1.124
+  type: 'suite'
+  ...
+1..1
+# tests 1
+# suites 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.5223

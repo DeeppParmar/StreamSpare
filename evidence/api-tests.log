@@ -1,0 +1,59 @@
+
+> streamsphere-api@1.0.0 test
+> npm run build && node --test dist/tests/streamsphere.test.js
+
+
+> streamsphere-api@1.0.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Applied migration: 001_core_users_plans.sql
+# Applied migration: 002_catalog_media_jobs.sql
+# Applied migration: 003_playback_playlists_platform.sql
+# StreamSphere database seeded successfully.
+# Subtest: StreamSphere API — Security, Playback Entitlements, Idempotency & Capstone
+    # Subtest: rejects unauthenticated access to protected routes
+    ok 1 - rejects unauthenticated access to protected routes
+      ---
+      duration_ms: 37.3358
+      type: 'test'
+      ...
+    # Subtest: enforces RBAC across all 5 roles
+    ok 2 - enforces RBAC across all 5 roles
+      ---
+      duration_ms: 440.692
+      type: 'test'
+      ...
+    # Subtest: CAPSTONE: blocks expired subscribers from playing protected content AND from replaying old signed URLs
+    ok 3 - CAPSTONE: blocks expired subscribers from playing protected content AND from replaying old signed URLs
+      ---
+      duration_ms: 268.6774
+      type: 'test'
+      ...
+    # Subtest: enforces concurrent device limits per subscription plan
+    ok 4 - enforces concurrent device limits per subscription plan
+      ---
+      duration_ms: 143.2239
+      type: 'test'
+      ...
+    # Subtest: makes transcoding jobs and payment webhooks idempotent and retry-safe
+    ok 5 - makes transcoding jobs and payment webhooks idempotent and retry-safe
+      ---
+      duration_ms: 105.6204
+      type: 'test'
+      ...
+    1..5
+ok 1 - StreamSphere API — Security, Playback Entitlements, Idempotency & Capstone
+  ---
+  duration_ms: 2111.7357
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5047.5832
